@@ -1,0 +1,28 @@
+[project]
+name = "parabank-quality"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Puja Verma" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "faker>=40.83.0",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+parabank-quality = "parabank_quality:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "allure-pytest>=2.16.2",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
