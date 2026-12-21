@@ -24,3 +24,8 @@ class ParaBankClient:
         response = self.http.get(f"/customers/{customer_id}")
         response.raise_for_status()
         return Customer.model_validate_json(response.text)
+    
+    def get_accounts(self , customer_id: int) -> list[Account]:
+        response = self.http.get(f"/customers/{customer_id}/accounts")
+        response.raise_for_status()
+        return [Account.model_validate(account) for account in response.json()]
