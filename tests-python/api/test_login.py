@@ -5,9 +5,8 @@ import pytest
 from parabank_quality.client import ParaBankClient
 from parabank_quality.data import NewUser
 
-pytestmark = pytest.mark.p1   # every test in this file is P1
 
-
+@pytest.mark.p1
 @pytest.mark.tr("TR-01")
 def test_valid_login_returns_the_customer(client: ParaBankClient, new_user: NewUser):
     """
@@ -32,6 +31,7 @@ def test_valid_login_returns_the_customer(client: ParaBankClient, new_user: NewU
         assert client.get_customer(customer.id) == customer
 
 
+@pytest.mark.p1
 @pytest.mark.tr("TR-02")
 def test_wrong_password_is_rejected(client: ParaBankClient, new_user: NewUser):
     """
@@ -53,3 +53,22 @@ def test_wrong_password_is_rejected(client: ParaBankClient, new_user: NewUser):
 
     with allure.step('And the message is "Invalid username and/or password"'):
         assert error.value.response.text == "Invalid username and/or password"
+
+@pytest.mark.p2
+@pytest.mark.tr("TR-20")
+@pytest.mark.xfail(reason="BUG-01: ParaBank sends the password in the login URL")
+def test_password_is_not_sent_in_the_url(client: ParaBankClient, new_user: NewUser):
+    """
+    Scenario: The password is not sent in the URL
+      Given a newly registered customer
+      When the customer logs in
+      Then the password does not appear in the request URL
+    """
+    with allure.step("Given a newly registered customer"):
+        pass  # done by the new_user fixture
+
+    with allure.step("When the customer logs in"):
+        client.login(new_user.username, new_user.password)
+
+    with allure.step("Then the password does not appear in the request URL"):
+        assert new_user.password not in str(client.last_request.url)

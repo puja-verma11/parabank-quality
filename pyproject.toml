@@ -24,12 +24,12 @@ build-backend = "uv_build"
 dev = [
     "allure-pytest>=2.16.2",
     "pytest>=9.2.0",
-    "pytest-bdd>=9.0.1",
     "ruff>=0.17.8",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests-python"]
+xfail_strict = true   # if a known bug gets fixed, the xfail test fails so we notice
 markers = [
     "p1: money or security at risk",
     "p2: important",

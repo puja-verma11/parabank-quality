@@ -13,7 +13,7 @@ The full test strategy, with 21 traceable requirements (TR-01 … TR-21), is in 
 - **Real banking flows:** register, log in, open accounts, transfer funds, pay bills, request loans, search transactions.
 - **Both a web UI and a REST API** on the same app, so API and UI tests can check each other.
 - **Runs locally in Docker,** for free, and can be reset at any time, so tests never depend on a shared environment.
-- **It has real defects.** Five were found while exploring the API (see [Defects found](#defects-found)).
+- **It has real defects.** Six were found while exploring the API (see [Defects found](#defects-found)).
 
 ## What gets tested
 
@@ -106,7 +106,7 @@ uv run pytest tests-python -v
 
 | Phase | What | Status |
 |---|---|---|
-| 1 | Python API tests: client, Pydantic models, fixtures | 🟡 In progress: TR-01 and TR-02 done |
+| 1 | Python API tests: client, Pydantic models, fixtures | ✅ Done: TR-01, 02, 04–11, 20 (17 passing, 4 known defects as `xfail`) |
 | 2 | GitHub Actions pipeline with Allure report | ⚪ Planned |
 | 3 | Playwright UI tests (TypeScript, Page Object Model) | ⚪ Planned |
 | 4 | Fraud alert service (FastAPI, Kafka, Postgres in Docker Compose) | ⚪ Planned |
@@ -124,3 +124,4 @@ Found while exploring ParaBank's API (Docker image `parasoft/parabank`):
 | BUG-03 | Usernames longer than 20 characters are rejected with the misleading message "This username already exists." | Medium | – |
 | BUG-04 | `POST /createAccount` returns `balance: 0`, but the new account really holds the starting deposit | Low | TR-05 |
 | BUG-05 | The Customer Login box on the API docs page posts to `/parabank/api-docs/login.htm` and gets a 404 | Low | – |
+| BUG-06 | About 1 sign-up in 150 is wrongly rejected with "This username already exists" for a brand-new username (the user is not created) | Medium | – |
